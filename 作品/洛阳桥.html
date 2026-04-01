@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>洛阳桥 · 跨海之奇 海内第一桥 | 四桥古鉴</title>
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* 国风配色系统（与赵州桥、卢沟桥统一） */
+:root {
+    --gold-light: #e4bc7c;
+    --gold-dark: #b57c48;
+    --sea-blue: #6b9dc8;
+    --sea-deep: #5a8bb8;
+    --paper-bg: #fef7e8;
+    --paper-card: rgba(255, 252, 245, 0.98);
+    --ink-light: #2f2a24;
+    --ink-mid: #4a3e34;
+    --shadow-sm: 0 8px 20px rgba(0, 0, 0, 0.08);
+    --shadow-md: 0 12px 28px rgba(0, 0, 0, 0.12);
+    --border-gold: 1px solid rgba(181, 124, 72, 0.3);
+}
+
+body {
+    background: var(--paper-bg);
+    font-family: '华文楷书', '楷体', 'STKaiti', 'Georgia', serif;
+    padding: 40px 24px 60px;
+    position: relative;
+    min-height: 100vh;
+    background-image: radial-gradient(circle at 10% 20%, rgba(220, 190, 140, 0.08) 1px, transparent 1px);
+    background-size: 28px 28px;
+    animation: fadeIn 0.8s ease;
+}
+/* 宣纸纹理叠加 */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 300" opacity="0.06"><path fill="none" d="M0,0 L400,0 L400,300 L0,300 Z" stroke="none"/><path d="M20,50 L380,50 M50,80 L350,80 M80,110 L320,110 M110,140 L290,140 M140,170 L260,170 M170,200 L230,200" stroke="%238b5a2b" stroke-width="0.5"/><circle cx="60" cy="180" r="1" fill="%238b5a2b"/><circle cx="320" cy="100" r="0.8" fill="%238b5a2b"/></svg>');
+    background-repeat: repeat;
+    pointer-events: none;
+    z-index: 0;
+}
+
+/* 返回按钮 古风卷轴感 */
+.back {
+    position: fixed;
+    top: 24px;
+    right: 28px;
+    padding: 8px 28px;
+    background: linear-gradient(135deg, var(--sea-blue), #4a7aa8);
+    color: #fff9ef;
+    border: none;
+    border-radius: 48px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-family: inherit;
+    font-weight: 500;
+    letter-spacing: 2px;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    transition: all 0.3s ease;
+    z-index: 100;
+    border: 1px solid rgba(255,215,150,0.5);
+}
+.back:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #5a8bb8, #3a6a98);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.2);
+    letter-spacing: 3px;
+}
+
+/* 主容器 */
+.detail-area {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    gap: 48px;
+    align-items: stretch;
+    background: rgba(255, 252, 245, 0.92);
+    backdrop-filter: blur(2px);
+    border-radius: 48px;
+    padding: 36px 40px;
+    box-shadow: var(--shadow-md), inset 0 1px 0 rgba(255,255,240,0.8);
+    border: 1px solid rgba(181, 124, 72, 0.25);
+    position: relative;
+    z-index: 2;
+}
+
+/* 左侧区域 */
+.left {
+    width: 460px;
+    flex-shrink: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* 图片容器 */
+.img-box {
+    width: 100%;
+    height: 320px;
+    border-radius: 32px;
+    border: 2px solid var(--gold-light);
+    overflow: visible;
+    position: relative;
+    box-shadow: var(--shadow-sm);
+    background: #e6d9c6;
+    cursor: zoom-in;
+}
+.img-box img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 30px;
+    transition: transform 0.5s ease;
+}
+.img-box.zoom img {
+    transform: scale(1.05);
+}
+
+/* 标注弹窗 - 完全移除小三角样式，只保留纯净卡片效果 */
+.annot {
+    position: absolute;
+    background: rgba(255, 252, 240, 0.98);
+    backdrop-filter: blur(12px);
+    border: 1px solid var(--gold-dark);
+    border-radius: 20px;
+    padding: 8px 14px;
+    width: 160px;
+    font-size: 12px;
+    line-height: 1.5;
+    color: var(--ink-light);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+    z-index: 10;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+    font-family: inherit;
+}
+/* 移除伪元素小三角 */
+.annot::before {
+    display: none;
+    content: none;
+}
+.annot strong {
+    color: var(--gold-dark);
+    font-size: 13px;
+    display: block;
+    margin-bottom: 4px;
+}
+.annot1 { top: 50px; left: 75px; }
+.annot2 { top: 130px; left: 260px; }
+.annot3 { top: 200px; left: 110px; }
+.img-box:hover .annot {
+    opacity: 1;
+}
+
+/* 标签页 */
+.tabs {
+    display: flex;
+    background: #fffcf5;
+    border-radius: 60px;
+    border: 1px solid var(--gold-light);
+    overflow: hidden;
+}
+.tab {
+    flex: 1;
+    text-align: center;
+    padding: 10px 0;
+    cursor: pointer;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: var(--ink-mid);
+    transition: all 0.3s;
+    background: transparent;
+}
+.tab.active {
+    background: linear-gradient(120deg, var(--sea-blue), #5a8bb8);
+    color: white;
+    box-shadow: 0 2px 8px rgba(107,157,200,0.3);
+}
+
+/* 折叠面板 */
+.collapse {
+    background: #fffcf5;
+    border-radius: 28px;
+    border: 1px solid var(--gold-light);
+    overflow: hidden;
+}
+.collapse-item {
+    border-bottom: 1px solid rgba(181,124,72,0.2);
+}
+.collapse-item:last-child {
+    border-bottom: none;
+}
+.collapse-head {
+    padding: 16px 20px;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 500;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: var(--ink-light);
+    transition: background 0.2s;
+}
+.collapse-head:hover {
+    background: rgba(212,167,149,0.08);
+}
+.collapse-body {
+    padding: 0 20px;
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.5s ease, padding 0.3s;
+    font-size: 0.9rem;
+    line-height: 1.8;
+    color: var(--ink-mid);
+}
+.collapse-body.show {
+    padding: 16px 20px 20px;
+    max-height: 300px;
+}
+
+/* 右侧区域 */
+.right {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 28px;
+}
+
+/* 简介首字下沉 */
+.fade-text {
+    font-size: 1.05rem;
+    line-height: 2;
+    text-align: justify;
+    background: #fffbf2;
+    padding: 20px 24px;
+    border-radius: 32px;
+    border: 1px solid #ecdbba;
+}
+.fade-text::first-letter {
+    font-size: 2.8rem;
+    float: left;
+    padding-right: 12px;
+    color: var(--gold-dark);
+    font-weight: 600;
+    line-height: 0.9;
+}
+
+/* 数字卡片 */
+.num-box {
+    display: flex;
+    gap: 20px;
+}
+.num-card {
+    flex: 1;
+    background: #fffcf5;
+    border-radius: 28px;
+    padding: 20px 16px;
+    text-align: center;
+    border: 1px solid var(--gold-light);
+    transition: transform 0.2s;
+}
+.num-card:hover {
+    transform: translateY(-3px);
+}
+.num-card h4 {
+    font-size: 0.9rem;
+    color: var(--ink-mid);
+    margin-bottom: 8px;
+    letter-spacing: 1px;
+}
+.num-card .num {
+    font-size: 2.2rem;
+    font-weight: bold;
+    color: var(--sea-blue);
+    line-height: 1.2;
+}
+.num-card p {
+    margin-top: 6px;
+    font-size: 0.8rem;
+    color: #8b6b58;
+}
+
+/* 内容卡片（统一风格） */
+#tabContent {
+    background: #fffcf5;
+    border-radius: 28px;
+    padding: 22px 28px;
+    border-left: 6px solid var(--sea-blue);
+    font-size: 0.95rem;
+    line-height: 1.9;
+    color: var(--ink-light);
+}
+#tabContent b {
+    color: var(--sea-blue);
+    font-size: 1rem;
+}
+
+/* 时间轴卡片 */
+.timeline-new {
+    background: #fffcf5;
+    border-radius: 28px;
+    padding: 20px 24px;
+    border: 1px solid var(--gold-light);
+}
+.time-item {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px dashed rgba(181,124,72,0.2);
+    transition: all 0.2s;
+}
+.time-item:last-child {
+    border-bottom: none;
+}
+.time-item:hover {
+    transform: translateX(6px);
+    background: rgba(212,167,149,0.05);
+    padding-left: 6px;
+}
+.time-year {
+    font-size: 1rem;
+    font-weight: bold;
+    color: var(--gold-dark);
+    min-width: 100px;
+}
+.time-text {
+    font-size: 0.9rem;
+    color: var(--ink-mid);
+}
+
+/* 天气按钮 */
+.weather-btn {
+    display: block;
+    margin: 8px auto 0;
+    padding: 12px 32px;
+    background: linear-gradient(135deg, var(--sea-blue), #5a8bb8);
+    color: #fff9ef;
+    border: none;
+    border-radius: 60px;
+    font-size: 0.95rem;
+    font-family: inherit;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    letter-spacing: 1px;
+    width: fit-content;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+}
+.weather-btn:hover {
+    transform: translateY(-3px);
+    background: linear-gradient(135deg, #5a8bb8, #3a6a98);
+    box-shadow: 0 12px 20px rgba(0,0,0,0.15);
+}
+
+/* 返回顶部按钮 */
+.go-top {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: var(--gold-dark);
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.8rem;
+    cursor: pointer;
+    opacity: 0;
+    transition: 0.3s;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+    z-index: 99;
+    border: none;
+}
+.go-top.visible {
+    opacity: 1;
+}
+
+/* 响应式 */
+@media (max-width: 1000px) {
+    .detail-area {
+        flex-direction: column;
+        padding: 24px;
+    }
+    .left {
+        width: 100%;
+    }
+    .img-box {
+        height: auto;
+        min-height: 280px;
+    }
+    .num-box {
+        flex-wrap: wrap;
+    }
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(12px);}
+    to { opacity: 1; transform: translateY(0);}
+}
+</style>
+</head>
+<body>
+
+<button class="back" onclick="go('四桥.html')">⛩️ 归鉴</button>
+
+<div class="page-title" style="text-align:center; font-size:44px; margin-bottom:35px;">洛阳桥 · 跨海之奇 海内第一桥</div>
+
+<div class="detail-area">
+    <div class="left">
+        <div class="img-box" id="imgBox">
+            <img src="洛实.jpg" alt="洛阳桥实景" onerror="this.src='data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%20400%20250%22%3E%3Crect%20width%3D%22400%22%20height%3D%22250%22%20fill%3D%22%23cbaa7a%22%2F%3E%3Ctext%20x%3D%2250%25%22%20y%3D%2250%25%22%20font-size%3D%2220%22%20fill%3D%22%2365432e%22%20text-anchor%3D%22middle%22%3E洛阳桥%3C%2Ftext%3E%3C%2Fsvg%3E'">
+            <div class="annot annot1"><strong>筏形基础</strong>江底抛石连成整体，减缓冲刷</div>
+            <div class="annot annot2"><strong>种蛎固基法</strong>世界桥梁史首创，生物加固桥墩</div>
+            <div class="annot annot3"><strong>石梁结构</strong>巨型条石拼接，浮运架设技术</div>
+        </div>
+
+        <div class="tabs">
+            <div class="tab active" onclick="switchTab(1)">结构工艺</div>
+            <div class="tab" onclick="switchTab(2)">历史价值</div>
+            <div class="tab" onclick="switchTab(3)">建造故事</div>
+        </div>
+
+        <div class="collapse">
+            <div class="collapse-item">
+                <div class="collapse-head" onclick="toggleCollapse(this)">核心技术 ▼</div>
+                <div class="collapse-body">筏形基础、种蛎固基法、浮运架梁、巨型石梁拼接技术、尖型桥墩减阻</div>
+            </div>
+            <div class="collapse-item">
+                <div class="collapse-head" onclick="toggleCollapse(this)">建造主持 ▼</div>
+                <div class="collapse-body">北宋名臣蔡襄主持，动员数万工匠，历时七年（1053-1059）建成。</div>
+            </div>
+            <div class="collapse-item">
+                <div class="collapse-head" onclick="toggleCollapse(this)">地位荣誉 ▼</div>
+                <div class="collapse-body">中国第一座跨海大石桥、海内第一桥、世界伟大古桥之一、全国重点文保单位、世界文化遗产点</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="right">
+        <div class="fade-text">
+            洛阳桥，又称万安桥，横跨福建泉州洛阳江入海口，始建于北宋皇祐五年（1053年），
+            由泉州知州蔡襄主持建造。它是中国现存最早的跨海梁式大石桥，首创“筏形基础”、“种蛎固基法”等先进技术，
+            被誉为“海内第一桥”，与赵州桥、卢沟桥、广济桥并称中国四大古桥。
+        </div>
+
+        <div class="num-box">
+            <div class="num-card"><h4>全长</h4><div class="num" data-val="834">0</div><p>米</p></div>
+            <div class="num-card"><h4>宽度</h4><div class="num" data-val="7">0</div><p>米</p></div>
+            <div class="num-card"><h4>建造时长</h4><div class="num" data-val="7">0</div><p>年</p></div>
+        </div>
+
+        <div id="tabContent">
+            <b>🏗️ 结构工艺</b><br>
+            洛阳桥采用<b>筏形基础</b>，在江底抛石形成稳固基床；利用<b>种蛎固基法</b>，养殖牡蛎加固桥墩，是世界桥梁史上首创的生物加固技术；
+            <b>浮运法</b>架设巨型石梁，单根石梁重达数十吨，彰显北宋高超的海洋工程智慧。桥墩呈尖形分水，有效抵御潮汐冲击，历经近千年仍稳固屹立。
+        </div>
+
+        <div class="timeline-new">
+            <div class="time-item">
+                <div class="time-year">1053-1059</div>
+                <div class="time-text">北宋 · 蔡襄主持始建，历时七载告成</div>
+            </div>
+            <div class="time-item">
+                <div class="time-year">1565</div>
+                <div class="time-text">明代 · 大规模修缮，增筑桥墩</div>
+            </div>
+            <div class="time-item">
+                <div class="time-year">1762</div>
+                <div class="time-text">清代 · 重修加固，恢复原貌</div>
+            </div>
+            <div class="time-item">
+                <div class="time-year">1988</div>
+                <div class="time-text">国务院公布为全国重点文物保护单位</div>
+            </div>
+            <div class="time-item">
+                <div class="time-year">2021</div>
+                <div class="time-text">作为“泉州：宋元中国的世界海洋商贸中心”组成部分，列入世界文化遗产</div>
+            </div>
+        </div>
+
+        <button class="weather-btn" onclick="location.href='weather.html'">🌊 查看泉州湾气象模拟</button>
+    </div>
+</div>
+
+<button class="go-top" id="goTopBtn" title="归云顶">↑</button>
+
+<script>
+// 返回主页
+function go(url) { location.href = url; }
+
+// 图片点击缩放
+const imgBox = document.getElementById('imgBox');
+imgBox.addEventListener('click', () => imgBox.classList.toggle('zoom'));
+
+// 折叠面板
+function toggleCollapse(el) {
+    const body = el.nextElementSibling;
+    body.classList.toggle('show');
+    el.innerHTML = body.classList.contains('show') 
+        ? el.innerHTML.replace('▼', '▲') 
+        : el.innerHTML.replace('▲', '▼');
+}
+
+// 标签页切换内容
+const contents = [
+    `<b>🏗️ 结构工艺</b><br>
+    洛阳桥采用<b>筏形基础</b>，在江底抛石形成稳固基床；利用<b>种蛎固基法</b>，养殖牡蛎加固桥墩，是世界桥梁史上首创的生物加固技术；
+    <b>浮运法</b>架设巨型石梁，单根石梁重达数十吨，彰显北宋高超的海洋工程智慧。桥墩呈尖形分水，有效抵御潮汐冲击，历经近千年仍稳固屹立。`,
+    `<b>📜 历史价值</b><br>
+    洛阳桥是中国首座跨海大石桥，开创了海洋桥梁建筑先河，其“筏形基础”和“种蛎固基法”比欧洲同类技术早近千年。
+    作为泉州古港重要配套工程，它见证了宋元时期“东方第一大港”的商贸繁荣，是海上丝绸之路核心遗产，2021年列入世界文化遗产名录。`,
+    `<b>📖 建造故事</b><br>
+    北宋泉州知州蔡襄，为解百姓渡江之苦，亲自主持建桥。面对狂风巨浪、江流湍急的恶劣环境，他创新采用抛石筑基、养殖牡蛎固基之法，
+    并发动民众参与，历时七年终成此桥。蔡襄撰写的《万安桥记》碑刻至今立于桥南，被誉为“文、书、镌”三绝，传颂千古。`
+];
+function switchTab(idx) {
+    document.querySelectorAll('.tab').forEach((t, i) => {
+        if (i + 1 === idx) t.classList.add('active');
+        else t.classList.remove('active');
+    });
+    document.getElementById('tabContent').innerHTML = contents[idx - 1];
+}
+
+// 数字滚动动画
+document.querySelectorAll('.num').forEach(n => {
+    let val = parseInt(n.dataset.val, 10);
+    let cur = 0;
+    let step = Math.ceil(val / 30);
+    let timer = setInterval(() => {
+        cur += step;
+        if (cur >= val) {
+            cur = val;
+            clearInterval(timer);
+        }
+        n.innerText = cur;
+    }, 20);
+});
+
+// 返回顶部按钮
+const topBtn = document.getElementById('goTopBtn');
+window.addEventListener('scroll', () => {
+    if (window.scrollY > 300) topBtn.classList.add('visible');
+    else topBtn.classList.remove('visible');
+});
+topBtn.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+</script>
+</body>
+</html>

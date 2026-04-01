@@ -1,0 +1,595 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+<title>桥韵小结 · 华夏古桥文化</title>
+<style>
+/* ========== 全局样式：强制单屏无滚动 ========== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    height: 100%;
+    overflow: hidden;  /* 关键：禁止滚动条，一屏完整展示 */
+}
+
+body {
+    background: #f6f1e6;
+    font-family: "楷体", "宋体", "Microsoft YaHei", serif;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    height: 100vh;
+    width: 100vw;
+}
+
+/* 右上角菜单 - 完全保留原始交互样式（固定定位，悬停效果，点击跳转） */
+.menu {
+    position: fixed;
+    top: 20px;
+    right: 30px;
+    display: flex;
+    gap: 16px;
+    flex-wrap: wrap;
+    z-index: 1000;
+}
+.btn {
+    padding: 8px 15px;
+    background: #8b5a2b;
+    color: #fff;
+    border: none;
+    border-radius: 32px;
+    font-size: 14px;
+    cursor: pointer;
+    font-family: "楷体", "宋体", serif;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+    letter-spacing: 1px;
+}
+.btn:hover {
+    background: #6d4424;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+}
+
+/* 主容器：利用 flex 列布局，占满全屏并让内容紧凑居中 */
+.main-wrapper {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    height: 100%;
+    width: 100%;
+    padding: 70px 24px 24px 24px;  /* 顶部留出菜单空间，底部留呼吸感 */
+    overflow-y: auto;  /* 内容确保不超出，但为了保险使用auto；实际通过内容压缩到一屏内不会出现滚动条 */
+    overflow-x: hidden;
+}
+
+/* 核心内容容器，最大宽度限制，垂直方向自动居中 */
+.main-container {
+    max-width: 1100px;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+    justify-content: center;
+}
+
+/* 页面主标题 - 适中大小，节省空间 */
+.page-title {
+    text-align: center;
+    font-size: 44px;
+    margin: 0 0 8px 0;
+    letter-spacing: 4px;
+    font-weight: normal;
+    background: linear-gradient(135deg, #3a6b2f, #8b5a2b);
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    line-height: 1.2;
+}
+@supports not (background-clip: text) {
+    .page-title { color: #4a2e1a; text-shadow: 2px 2px 4px rgba(0,0,0,0.1); }
+}
+
+/* 正文卡片 (仿首页.box风格) 内边距紧凑 */
+.content-card {
+    border: 2px solid #c2a15b;
+    border-radius: 28px;
+    background: rgba(255, 252, 240, 0.94);
+    backdrop-filter: blur(2px);
+    box-shadow: 0 10px 22px rgba(0, 0, 0, 0.06);
+    transition: all 0.2s ease;
+    padding: 28px 36px;
+    text-align: center;
+}
+.content-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 16px 28px rgba(0, 0, 0, 0.08);
+    background: rgba(255, 252, 240, 0.98);
+}
+
+/* 正文文字 适当缩小行距保证紧凑 */
+.summary-text {
+    font-size: 18px;
+    line-height: 1.85;
+    color: #3a3222;
+    letter-spacing: 1.5px;
+}
+.summary-text .highlight {
+    color: #bc6f2c;
+    font-weight: bold;
+    position: relative;
+    display: inline-block;
+}
+.summary-text .highlight-gold {
+    color: #bc6f2c;
+    font-weight: bold;
+}
+.summary-text br {
+    margin-bottom: 2px;
+}
+
+/* 高亮底部横线悬停效果保留 */
+.summary-text .highlight,
+.summary-text .highlight-gold {
+    position: relative;
+    display: inline-block;
+    transition: transform 0.5s ease;
+}
+.summary-text .highlight::after,
+.summary-text .highlight-gold::after {
+    content: "";
+    position: absolute;
+    bottom: 5px;
+    left: 50%;
+    width: 0;
+    height: 1.5px;
+    background: linear-gradient(90deg, #bc6f2c);
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    transform: translateX(-50%);
+    border-radius: 2px;
+}
+.content-card:hover .summary-text .highlight::after,
+.content-card:hover .summary-text .highlight-gold::after {
+    width: 100%;
+}
+.summary-text .highlight::after {
+    background: linear-gradient(90deg, #bc6f2c, #e6b422);
+}
+.summary-text .highlight-gold::after {
+    background: linear-gradient(90deg, #bc6f2c, #e6b422);
+}
+.content-card:hover .summary-text .highlight,
+.content-card:hover .summary-text .highlight-gold {
+    transform: scale(1.03);
+}
+
+/* 分隔装饰 更短 */
+.divider {
+    width: 70px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #c2a15b, transparent);
+    margin: 18px auto 14px;
+}
+
+/* 内嵌寄语区域 (原结尾寄语完全融入) */
+.embedded-verse {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(194, 161, 91, 0.6);
+    font-size: 16px;
+    line-height: 1.8;
+    color: #4a3a24;
+    letter-spacing: 1.5px;
+}
+.embedded-verse .quote {
+    font-size: 24px;
+    color: #bc6f2c;
+    vertical-align: middle;
+    margin: 0 6px;
+}
+.embedded-verse .verse-text {
+    display: inline-block;
+    font-style: normal;
+    font-weight: 500;
+}
+
+/* 四大古桥网格 (纯展示，无跳转) 紧凑网格 */
+.bridge-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px;
+    margin: 4px 0 6px;
+}
+
+/* 古桥卡片 - 视觉优雅，无跳转，无点击事件 */
+.bridge-card {
+    background: rgba(255, 252, 240, 0.9);
+    border: 1.5px solid #c7a55b;
+    border-radius: 20px;
+    padding: 18px 12px;
+    text-align: center;
+    transition: all 0.25s ease;
+    position: relative;
+    overflow: hidden;
+    cursor: default;  /* 无跳转，保持默认鼠标样式 */
+    backdrop-filter: blur(2px);
+}
+.bridge-card:hover {
+    transform: translateY(-4px);
+    border-color: #e63946;
+    box-shadow: 0 8px 18px rgba(230, 57, 70, 0.12);
+    background: rgba(255, 252, 240, 1);
+}
+.bridge-card::before {
+    content: "⛩️";
+    position: absolute;
+    top: 8px;
+    right: 10px;
+    font-size: 20px;
+    opacity: 0.2;
+    transition: opacity 0.2s;
+}
+.bridge-card:hover::before {
+    opacity: 0.45;
+}
+
+.bridge-name {
+    font-size: 24px;
+    font-weight: bold;
+    color: #8b5a2b;
+    margin-bottom: 8px;
+    letter-spacing: 1.5px;
+}
+.bridge-desc {
+    font-size: 13px;
+    color: #5c4a2e;
+    line-height: 1.55;
+    margin-top: 6px;
+}
+.bridge-feature {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 4px 12px;
+    background: #e9e0cf;
+    border-radius: 28px;
+    font-size: 11px;
+    color: #8b5a2b;
+    font-weight: bold;
+}
+
+/* 响应式适配：保证在任何宽高下一屏不滚动，调整内部间距 */
+@media (max-width: 900px) {
+    .bridge-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 14px;
+    }
+    .main-container {
+        gap: 16px;
+    }
+    .content-card {
+        padding: 22px 24px;
+    }
+    .summary-text {
+        font-size: 16px;
+        line-height: 1.7;
+    }
+    .bridge-name {
+        font-size: 22px;
+    }
+    .page-title {
+        font-size: 38px;
+        margin: 0 0 6px;
+    }
+    .embedded-verse {
+        font-size: 14px;
+        margin-top: 14px;
+        padding-top: 12px;
+    }
+    .embedded-verse .quote {
+        font-size: 20px;
+    }
+    .main-wrapper {
+        padding: 64px 20px 18px 20px;
+    }
+}
+
+@media (max-width: 650px) {
+    .bridge-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .bridge-card {
+        padding: 14px 10px;
+    }
+    .bridge-name {
+        font-size: 20px;
+    }
+    .bridge-desc {
+        font-size: 12px;
+    }
+    .bridge-feature {
+        font-size: 10px;
+        padding: 3px 10px;
+    }
+    .content-card {
+        padding: 18px 18px;
+    }
+    .summary-text {
+        font-size: 15px;
+        line-height: 1.65;
+    }
+    .page-title {
+        font-size: 32px;
+    }
+    .divider {
+        margin: 14px auto 10px;
+    }
+    .embedded-verse {
+        font-size: 13px;
+        line-height: 1.65;
+    }
+}
+
+@media (max-width: 550px) {
+    .bridge-grid {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+    .main-wrapper {
+        padding: 56px 16px 16px 16px;
+    }
+    .main-container {
+        gap: 14px;
+    }
+    .content-card {
+        padding: 16px 18px;
+    }
+    .summary-text {
+        font-size: 14px;
+        line-height: 1.6;
+    }
+    .bridge-name {
+        font-size: 22px;
+    }
+    .bridge-card {
+        padding: 12px 12px;
+    }
+    .page-title {
+        font-size: 28px;
+        letter-spacing: 2px;
+        margin-bottom: 4px;
+    }
+}
+
+/* 针对超高分辨率或极小高度场景，进一步压缩垂直间距确保不滚动 */
+@media (max-height: 700px) {
+    .main-container {
+        gap: 12px;
+    }
+    .content-card {
+        padding: 14px 28px;
+    }
+    .summary-text {
+        font-size: 14px;
+        line-height: 1.55;
+    }
+    .divider {
+        margin: 10px auto 8px;
+    }
+    .embedded-verse {
+        margin-top: 12px;
+        padding-top: 10px;
+        font-size: 13px;
+    }
+    .bridge-card {
+        padding: 12px 8px;
+    }
+    .bridge-name {
+        font-size: 20px;
+        margin-bottom: 4px;
+    }
+    .bridge-feature {
+        margin-top: 8px;
+        padding: 3px 10px;
+    }
+    .page-title {
+        font-size: 32px;
+        margin: 0;
+    }
+    .main-wrapper {
+        padding: 58px 20px 12px 20px;
+        justify-content: center;
+    }
+}
+
+@media (max-height: 620px) {
+    .bridge-grid {
+        gap: 10px;
+    }
+    .bridge-card .bridge-desc {
+        font-size: 11px;
+    }
+    /* 极矮屏时略微隐藏部分换行，保持紧凑不溢出 */
+    .summary-text br:nth-of-type(3) {
+        display: none;
+    }
+    .embedded-verse .verse-text br {
+        display: inline;
+    }
+}
+
+/* 动画淡入保留轻量效果 */
+@keyframes fadeQuick {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+.content-card, .bridge-card {
+    animation: fadeQuick 0.4s ease-out forwards;
+}
+.bridge-card:nth-child(1) { animation-delay: 0.02s; }
+.bridge-card:nth-child(2) { animation-delay: 0.05s; }
+.bridge-card:nth-child(3) { animation-delay: 0.08s; }
+.bridge-card:nth-child(4) { animation-delay: 0.11s; }
+</style>
+</head>
+<body>
+
+<!-- 右上角导航菜单 - 完全保留原始交互样式和跳转功能，未做任何修改 -->
+<div class="menu">
+    <button class="btn" onclick="go('首页.html')">🏠 返回首页</button>
+    <button class="btn" onclick="go('历史.html')">📜 历史演进</button>
+    <button class="btn" onclick="go('四桥.html')">🌉 四桥古鉴</button>
+    <button class="btn" onclick="go('index.html')">📖 返回封面</button>
+</div>
+
+<div class="main-wrapper">
+    <div class="main-container">
+        <!-- 页面主标题 -->
+        <div class="page-title">桥韵小结 · 千年回响</div>
+
+        <!-- 正文卡片（整合原结尾寄语） -->
+        <div class="content-card">
+            <div class="summary-text">
+                华夏古桥，凝<span class="highlight">千年匠心</span>，载<span class="highlight">一城文脉</span>。<br>
+                一砖一石皆是古匠智慧，一湾一水尽染山河风韵。<br>
+                桥不止渡人，亦在渡心，<span class="highlight-gold">连古今，通天地</span>。<br><br>
+                一桥一故事，一拱一传奇，<br>
+                古桥之美，在结构，在技艺，更在千年风雨中不曾断灭的中华文脉。
+            </div>
+            <div class="divider"></div>
+            <div class="summary-text" style="font-size: 16px; margin-top: 6px;">
+                 🏮枕水听桥，梦回千年🏮
+            </div>
+            
+            <!-- 原结尾寄语内容完整融合在此处 -->
+            <div class="embedded-verse">
+                <span class="quote">「</span>
+                <span class="verse-text">枕水听桥声，水韵越千年。<br>古桥不语，却诉说着华夏匠心的不朽传奇。<br>愿这桥韵，如水长流，如石永固。</span>
+                <span class="quote">」</span>
+            </div>
+        </div>
+
+        <!-- 四大古桥网格 —— 无跳转，纯展示，不包含任何点击跳转逻辑 -->
+        <div class="bridge-grid">
+            <div class="bridge-card">
+                <div class="bridge-name">赵州桥</div>
+                <div class="bridge-desc">安济千年 · 世界最古老敞肩石拱桥</div>
+                <div class="bridge-feature">隋代李春 · 敞肩拱首创</div>
+            </div>
+            <div class="bridge-card">
+                <div class="bridge-name">卢沟桥</div>
+                <div class="bridge-desc">联拱之魂 · 石雕艺术与历史丰碑</div>
+                <div class="bridge-feature">金代联拱 · 卢沟晓月</div>
+            </div>
+            <div class="bridge-card">
+                <div class="bridge-name">洛阳桥</div>
+                <div class="bridge-desc">跨海长虹 · 古代跨海桥梁典范</div>
+                <div class="bridge-feature">北宋筏基 · 种蛎固基</div>
+            </div>
+            <div class="bridge-card">
+                <div class="bridge-name">广济桥</div>
+                <div class="bridge-desc">启闭之智 · 世界最早启闭式桥梁</div>
+                <div class="bridge-feature">南宋浮梁结合 · 廿四楼台</div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+    // 页面跳转函数 (仅用于顶部导航，完全保留原始交互)
+    function go(url) {
+        location.href = url;
+    }
+    
+    // 确保四大古桥卡片完全无跳转，同时保留右上角菜单的所有功能不变
+    (function() {
+        // 禁用所有 .bridge-card 的跳转或任何页面变更，同时保留悬停动画效果
+        const bridgeCards = document.querySelectorAll('.bridge-card');
+        bridgeCards.forEach(card => {
+            // 移除任何可能的内联 onclick 属性
+            card.removeAttribute('onclick');
+            // 清除所有已绑定的点击事件（通过覆盖方式阻止任何跳转）
+            // 添加点击监听器，阻止任何默认行为和冒泡，但保留轻微视觉反馈
+            card.addEventListener('click', function(e) {
+                e.stopPropagation();
+                e.preventDefault();
+                // 仅增加轻微视觉反馈（无跳转，无页面变化）
+                this.style.transform = 'scale(0.97)';
+                setTimeout(() => {
+                    if (this) this.style.transform = '';
+                }, 120);
+                return false;
+            });
+            // 确保鼠标样式为默认，明确无跳转意图
+            card.style.cursor = 'default';
+            // 确保所有子元素点击也不会触发任何跳转
+            const descendants = card.querySelectorAll('*');
+            descendants.forEach(el => {
+                el.addEventListener('click', (e) => e.stopPropagation());
+            });
+        });
+        
+        // 额外确保右上角菜单按钮的交互完全不受影响（它们有独立的 onclick 调用 go 函数）
+        // 无需额外操作，按钮的 onclick 属性完全保留
+        
+        // 确保整个页面没有任何意外滚动，内容已经严格限制在一屏内
+        function enforceNoScroll() {
+            // 检查是否有滚动条出现
+            const hasScroll = document.documentElement.scrollHeight > window.innerHeight || document.body.scrollHeight > window.innerHeight;
+            if (hasScroll) {
+                // 若某些极端字体或缩放导致意外滚动，微调主容器间距保证不滚动
+                const wrapper = document.querySelector('.main-wrapper');
+                if (wrapper && wrapper.scrollHeight > window.innerHeight) {
+                    const container = document.querySelector('.main-container');
+                    if (container) {
+                        let currentGap = window.getComputedStyle(container).gap;
+                        if (parseInt(currentGap) > 12) {
+                            container.style.gap = '12px';
+                        }
+                    }
+                    const contentCard = document.querySelector('.content-card');
+                    if (contentCard && window.innerHeight < 620) {
+                        contentCard.style.padding = '12px 20px';
+                    }
+                }
+            }
+        }
+        
+        window.addEventListener('resize', () => {
+            setTimeout(enforceNoScroll, 30);
+        });
+        enforceNoScroll();
+        
+        // 确保 main-wrapper 内部不出现滚动条（因为html/body已overflow:hidden）
+        const mainWrap = document.querySelector('.main-wrapper');
+        if (mainWrap) {
+            if (mainWrap.scrollHeight > window.innerHeight) {
+                const container = document.querySelector('.main-container');
+                if (container) {
+                    container.style.gap = '10px';
+                }
+                const title = document.querySelector('.page-title');
+                if (title) title.style.margin = '0 0 2px 0';
+                const card = document.querySelector('.content-card');
+                if (card) card.style.padding = '14px 20px';
+            }
+        }
+        
+        console.log("一屏无滚动模式 · 桥韵小结 | 四大古桥无跳转，寄语已融合，右上角菜单交互完整保留");
+    })();
+</script>
+</body>
+</html>
